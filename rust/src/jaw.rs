@@ -59,5 +59,10 @@ pub fn articulation(viseme: Viseme, amount: f64, openness: f64) -> Mouth {
 }
 
 fn unit(value: f64) -> f64 {
-    if value.is_finite() { value.clamp(0.0, 1.0) } else { 0.0 }
+    // `+ 0.0`: JavaScript's `Math.max(0, -0)` is 0.
+    if value.is_finite() {
+        value.clamp(0.0, 1.0) + 0.0
+    } else {
+        0.0
+    }
 }

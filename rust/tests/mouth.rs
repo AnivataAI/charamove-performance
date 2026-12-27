@@ -203,3 +203,36 @@ fn chinese_with_nothing_to_read_it_by_still_moves() {
     let row = visemes::compile("你好", Some("zh"), &mut |_| None);
     assert!(row.iter().all(|c| c.viseme != Viseme::Rest) && !row.is_empty());
 }
+
+/// A line is normalized piece by piece, to know where each piece came from: the pieces together are the whole.
+#[test]
+fn in_pieces_a_line_normalizes_as_in_one() {
+    use unicode_normalization::UnicodeNormalization;
+    let whole: Vec<char> = ('\0'..=char::MAX)
+        .filter(|c| !('가'..='힣').contains(c) && std::iter::once(*c).nfd().count() > 1)
+        .chain(['가', '각'])
+        .collect();
+    let mut parts: Vec<char> = whole
+        .iter()
+        .flat_map(|c| std::iter::once(*c).nfd())
+        .chain(whole.iter().copied())
+        .collect();
+    parts.sort_unstable();
+    parts.dedup();
+    let mut seed = 1u64;
+    let mut any = || {
+        seed = seed.wrapping_mul(6364136223846793005).wrapping_add(1442695040888963407);
+        (seed >> 33) as usize
+    };
+    // Neighbours in the alphabet are of one script, so what composes meets often.
+    for _ in 0..200_000 {
+        let near = any() % parts.len();
+        let text: String = (0..4).map(|_| parts[(near + any() % 24) % parts.len()]).collect();
+        assert_eq!(
+            timing::as_read(&text),
+            text.nfkc().collect::<String>(),
+            "{:?}",
+            text.escape_unicode().to_string()
+        );
+    }
+}

@@ -45,7 +45,8 @@ pub fn bounded(text: &str) -> Bounded {
 
 /// Whether `c` normalizes together with the `cluster` before it.
 fn joins(cluster: &str, c: char) -> bool {
-    let Some(first) = std::iter::once(c).nfkc().next() else {
+    // Taken apart: a character that is two in one can lose its first to the one before.
+    let Some(first) = std::iter::once(c).nfkd().next() else {
         return false;
     };
     canonical_combining_class(first) != 0 || cluster.nfkc().last().is_some_and(|last| compose(last, first).is_some())

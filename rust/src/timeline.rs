@@ -52,7 +52,7 @@ pub struct Articulation {
 pub fn articulation(spans: &[Span], seconds: f64, loudness: f64) -> Articulation {
     // Sound that is not a number is heard as silence.
     let energy = if loudness.is_finite() {
-        loudness.clamp(0.0, 1.0)
+        loudness.clamp(0.0, 1.0) + 0.0
     } else {
         0.0
     };

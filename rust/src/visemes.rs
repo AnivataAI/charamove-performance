@@ -20,7 +20,8 @@ pub struct Cue {
     pub consonant: bool,
     /// A っ: a silence in the voice, unlike the lips of a p.
     pub stop: bool,
-    /// Where in the line it is said from: a UTF-16 offset in the text as given.
+    /// Where in the line it is said from: a UTF-16 offset in the text as given. An English word is
+    /// said from its start throughout.
     pub offset: usize,
 }
 
@@ -34,8 +35,8 @@ const NARROW: Mouth = (Viseme::Narrow, 1.0);
 const KANA_I: Mouth = (Viseme::Wide, CLOSE_SPREAD);
 const KANA_U: Mouth = (Viseme::Round, CLOSE_ROUND);
 
-/// How a run of Chinese characters reads, syllable by syllable, without tones: `None` when there is
-/// no dictionary to read it with.
+/// How a run of Chinese characters reads, without tones: one entry for each character (code point), in
+/// order, whatever it is given back for one that has no reading; `None` when there is no dictionary.
 pub type Readings<'a> = dyn FnMut(&str) -> Option<Vec<String>> + 'a;
 
 /// The row of mouth shapes for `text`. `locale`: the language it is read in, when known; in
