@@ -26,7 +26,8 @@
 
 ```ts
 import { FigureChannel } from '@myriad/figure'
-import { Anime25DPlayer, isAnime25DPlayback, realizeAnime25DBehaviorPlan, speechArticulationDriverPatch, speechEnergyDriverPatch } from '@myriad/figure/anime25drig'
+import { activityExpressionDriverPatch, Anime25DPlayer, idleSpeechDriverPatch, isAnime25DPlayback, realizeAnime25DBehaviorPlan, speechArticulationDriverPatch, speechEnergyDriverPatch } from '@myriad/figure/anime25drig'
+import { bindCharacterTouch } from '@myriad/figure/interaction'
 import { applyMotionFrame, createMotionApplyState, createPreviewMotionRuntime } from '@myriad/figure/motion'
 import { dispatchMeropeSpeechUtterance } from '@myriad/figure/speech'
 
@@ -53,7 +54,16 @@ const rig: Rig = {
   setMotionPolicy: policy => player.setMotionPolicy(policy),
   setBearing: bearing => player.setBearing(bearing),
   setScore: score => player.setScore(score, performance.now()),
-  setMood: () => {}, // 心情变化时想改嘴角等，写在这里
+  // 不说话时，嘴角随心情变化；活动为 thinking 时摆出思考的姿势
+  setMood(mood, activity) {
+    const { mouth, expression } = player.getMotionPolicy()
+    const thinking = activity === 'thinking'
+    if (mouth === 'idle') player.setTarget(idleSpeechDriverPatch(mood, false))
+    player.setTarget({
+      thinking,
+      ...(expression === 'idle' || expression === 'mood' ? activityExpressionDriverPatch(thinking) : {}),
+    })
+  },
   setSpeechActive: active => player.setSpeechActive(active),
   setAutoSpeech(active) {
     if (!active) player.clearSpeechText()
@@ -79,8 +89,27 @@ const rig: Rig = {
 const channel = new FigureChannel()
 const runtime = createPreviewMotionRuntime(channel)
 const state = createMotionApplyState()
-const stopWriting = runtime.subscribe(frame => applyMotionFrame(rig, frame, state))
+const stopWriting = runtime.subscribe((frame) => {
+  // 播放器做不了的动作要告诉运行时
+  applyMotionFrame(rig, frame, state, ({ planId, behaviorId, result, atMs, reason }) => {
+    runtime.reportBehaviorRealizer(planId, behaviorId, result, atMs, reason)
+  })
+})
 const release = runtime.retain()
+
+// 心情（0–100）和活动，变化时再调用
+runtime.mood.set(70, 'idle')
+
+// 点击和触摸
+const touch = bindCharacterTouch(
+  canvas,
+  (x, y) => player.hitTestTouch(x, y),
+  (observation, now) => {
+    runtime.touch.notePresented('page', player.getPresentedTouch(), now)
+    runtime.touch.update('page', observation, now)
+  },
+  () => runtime.touch.release('page'),
+)
 
 // 说一句话，说完自动合嘴
 dispatchMeropeSpeechUtterance(channel, {
@@ -93,15 +122,17 @@ dispatchMeropeSpeechUtterance(channel, {
 
 // 离开页面时收尾
 window.addEventListener('pagehide', () => {
+  touch.unbind()
   stopWriting()
   release()
   player.dispose()
 }, { once: true })
 ```
 
-- 形象不再需要时，先停掉帧循环，再做示例最后的三步。
+- 形象不再需要时，先停掉帧循环，再做示例最后的几步。
+- 心情和活动由页面调用 `runtime.mood.set()` 设定。只往通道派发状态，嘴角和思考姿势不会变。
 - `messageId` 与 `utteranceId` 由页面起名，每句话用不同的 `utteranceId`。
-- 每个运行时都有自己的协调器。`createPreviewMotionRuntime` 用自带的时钟推进，不需要音乐来源；要跟随音乐时改用 `createLiveMotionRuntime` 并传入 `MusicMotionSource`。
+- 每个运行时都有自己的协调器。`createPreviewMotionRuntime` 用自带的时钟推进，不需要音乐来源；要跟随音乐时改用 `createLiveMotionRuntime(协调器, 音乐来源, 通道)`：先建一个 `RigMotionCoordinator`，构造 `MusicMotionSource` 和这个运行时都用它。
 
 ## 入口一览
 
