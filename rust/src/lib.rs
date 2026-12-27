@@ -1,0 +1,23 @@
+//! How a figure moves over time, written once and run on every platform.
+//!
+//! So far her mouth: a line's text as a row of mouth shapes ([`visemes`]), how long it takes to
+//! say ([`timing`]), the row laid along the line's sound ([`timeline`]), and what a shape asks of
+//! the face ([`jaw`]). The numbers are the web's (`src/speech/`, `src/anime25drig/speechDriver.ts`)
+//! to the last bit: `tests/mouth.rs` holds them to `fixtures/mouth.json`, which the web records.
+
+pub mod jaw;
+mod text;
+pub mod timeline;
+pub mod timing;
+pub mod visemes;
+
+/// A mouth shape.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Viseme {
+    Rest,
+    Closed,
+    Open,
+    Wide,
+    Round,
+    Narrow,
+}

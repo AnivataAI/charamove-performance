@@ -22,3 +22,16 @@ jobs:
       - run: npm install --global pnpm@11.25.0
       # Install from the lockfile, then lint, typecheck, the import boundaries and the unit tests.
       - run: pnpm check
+
+  # rust/ is what the platforms without a browser move her by; its tests hold it to what this package records.
+  rust:
+    runs-on: ubuntu-24.04
+    defaults:
+      run:
+        working-directory: rust
+    steps:
+      - uses: actions/checkout@v4
+      - run: rustup toolchain install stable --profile minimal --component clippy,rustfmt && rustup default stable
+      - run: cargo fmt --check
+      - run: cargo clippy --locked --all-targets -- -D warnings
+      - run: cargo test --locked
