@@ -22,7 +22,7 @@
 
 ## 用运行时驱动
 
-只要说话和待机时，直接用 `Anime25DPlayer` 即可（见 README）。要用上表演指令、触摸、音乐和倾听，并由运行时协调它们，就把 `MotionRuntime` 接到播放器上：
+只要说话和待机时，直接用 `Anime25DPlayer` 即可（见 README）。`talking` 默认开着，不说话时要先调用 `player.setTarget({ talking: false })`，否则嘴会一直动。要用上表演指令、触摸、音乐和倾听，并由运行时协调它们，就把 `MotionRuntime` 接到播放器上：
 
 ```ts
 import { FigureChannel } from '@myriad/figure'

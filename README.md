@@ -21,7 +21,7 @@ Charamove Performance decides how a **figure** moves over time. A figure is a fl
 
 ## What it does
 
-- **Speech**: moves the mouth to match the text or audio features you supply, and places stress in time with the voice.
+- **Speech**: moves the mouth to match the text or audio features you supply, and adds stress when you supply prosody aligned with the audio.
 - **Music and singing**: follows the beat and the lyrics.
 - **Touch**: reacts according to the part of the figure that was touched.
 - **Listening, thinking and idling**: glances, small actions and poses for when the figure is not speaking.
@@ -68,7 +68,7 @@ player.setTarget({ talking: true })
 player.enqueueSpeechText('Hello, nice to meet you.', 'en')
 ```
 
-Idle movement and blinking start by themselves. The [guide](docs/guide.md) (in Chinese) shows how to connect the full runtime for performances, touch and music, and lists every entry and the default behaviour.
+Idle movement and blinking start by themselves. If the figure only idles and does not speak, call `player.setTarget({ talking: false })` first, or the mouth keeps moving. The [guide](docs/guide.md) (in Chinese) shows how to connect the full runtime for performances and touch, explains what music needs, and lists every entry and the default behaviour.
 
 ## Related
 
