@@ -34,6 +34,8 @@ entries and the tests) is this package's own.
 The dependencies listed in package.json (@myriad-you/figure-player, ag-psd,
 fast-png, jpeg-js, pinyin-pro and the development tools) are not included in
 this package; each is installed from its own release under its own licence.
+So are the crates listed in rust/Cargo.toml (unicode-normalization,
+unicode-script and, for its tests, serde and serde_json).
 
 --------------------------------------------------------------------------------
 Anime2.5DRig license text:

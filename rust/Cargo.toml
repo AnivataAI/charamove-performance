@@ -1,0 +1,18 @@
+[package]
+name = "charamove-performance"
+version = "0.1.0"
+description = "How a 2.5D figure moves over time, written once for every platform. So far: her mouth, from a line's text and its sound."
+edition = "2024"
+rust-version = "1.89"
+license = "Apache-2.0"
+repository = "https://github.com/Myriad-You/charamove-performance"
+publish = false
+
+# Nothing here reads a clock, draws, plays sound or asks a model: whoever runs it hands those in.
+[dependencies]
+unicode-normalization = "0.1"
+unicode-script = "0.5"
+
+[dev-dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["float_roundtrip"] }

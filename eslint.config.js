@@ -6,6 +6,8 @@ export default antfu(
   {
     formatters: false,
     react: false,
+    // cargo fmt and clippy have these.
+    ignores: ['rust/**'],
   },
   {
     rules: {
