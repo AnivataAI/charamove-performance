@@ -69,7 +69,7 @@ pub fn prefix_ms(text: &str, locale: Option<&str>) -> Vec<f64> {
 }
 
 /// To the nearest whole number, halves up, as JavaScript's `Math.round`.
-fn round(value: f64) -> f64 {
+pub fn round(value: f64) -> f64 {
     let floor = value.floor();
     if value - floor >= 0.5 { floor + 1.0 } else { floor }
 }
