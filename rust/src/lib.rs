@@ -11,14 +11,22 @@
 //!   ([`thinking`]), and how much of each source of her pose plays ([`gate`]). What she does and when
 //!   is decided by whoever directs her ([`direction`]), what is left to chance is handed in
 //!   ([`chance`]). `tests/idle.rs` holds them to `fixtures/idle.json`, which the web records.
+//! - Her as she speaks: her mouth along a line with no sound to go by ([`line`]), a line's beats
+//!   ([`prosody`]), how each plays out ([`beats`]), what they do to her pose ([`speaking`]), and how
+//!   quickly she follows ([`quality`]). `tests/speaking.rs` holds them to `fixtures/speaking.json`.
 
+pub mod beats;
 pub mod chance;
 pub mod clips;
 pub mod direction;
 pub mod ease;
 pub mod gate;
 pub mod jaw;
+pub mod line;
 pub mod looks;
+pub mod prosody;
+pub mod quality;
+pub mod speaking;
 mod text;
 pub mod thinking;
 pub mod timeline;
