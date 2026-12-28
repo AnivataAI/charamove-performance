@@ -67,7 +67,7 @@ impl Admission {
         }
         if it
             .message
-            .is_some_and(|line| self.cancelled.iter().any(|gone| gone == line))
+            .is_some_and(|line| !line.is_empty() && self.cancelled.iter().any(|gone| gone == line))
         {
             return Err(Refused::Cancelled);
         }

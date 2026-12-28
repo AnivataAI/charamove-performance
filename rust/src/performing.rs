@@ -256,6 +256,7 @@ impl Performing {
 
     /// How attentive she bears herself, 0 to 1, which stills her looking about; none, not at all.
     pub fn attend(&mut self, attention: Option<f64>) {
+        let attention = attention.filter(|attention| attention.is_finite());
         self.ambient_to = attention.map_or(1.0, |attention| 1.0 - ATTENTION_STILLS * attention.clamp(0.0, 1.0));
     }
 

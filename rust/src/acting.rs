@@ -38,6 +38,11 @@ pub struct Pull {
 /// A beat with no length of its own stays this long.
 const HOLD_SECONDS: f64 = 3.0;
 const MIN_RELEASE_SECONDS: f64 = 0.4;
+/// Of the rounds missed while no one looked, as a machine slept, those longer ago than this are not
+/// laid out: nothing of them would still be playing.
+const CATCHES_UP_SECONDS: f64 = 60.0;
+/// No round is shorter.
+const SHORTEST_ROUND_SECONDS: f64 = 1.0;
 /// How quickly she is taken up by speaking or answering, is free again, and turns from one standing
 /// score to the next, a second.
 const TAKEN_UP_RATE: f64 = 5.0;
@@ -181,7 +186,7 @@ impl ActingField {
                     seconds: again_ms / 1000.0,
                     at: time,
                     count: 0,
-                    length: again_ms / 1000.0,
+                    length: (again_ms / 1000.0).max(SHORTEST_ROUND_SECONDS),
                 });
             }
         }
@@ -230,7 +235,7 @@ impl ActingField {
                 seconds,
                 at: time,
                 count: 0,
-                length: seconds,
+                length: seconds.max(SHORTEST_ROUND_SECONDS),
             };
             (name.to_owned(), round)
         });
@@ -316,6 +321,7 @@ impl ActingField {
     /// A standing score's next round, before the last ends.
     fn go_round(&mut self, time: f64) {
         let Some(mut round) = self.round.take() else { return };
+        round.skip_to(time - CATCHES_UP_SECONDS);
         while time >= round.at + round.length - 1.0 {
             round.count += 1;
             round.at += round.length;
@@ -331,10 +337,11 @@ impl ActingField {
         let Some((name, mut round)) = self.face.take() else {
             return;
         };
+        round.skip_to(time - CATCHES_UP_SECONDS);
         while time >= round.at + round.length - 1.0 {
             round.count += 1;
             round.at += round.length;
-            round.length = round.seconds * around(chance, 0.25);
+            round.length = (round.seconds * around(chance, 0.25)).max(SHORTEST_ROUND_SECONDS);
             let at = round.at;
             let beats = varied(&round, &self.ranges, chance, false);
             let which = (round.score, round.count);
@@ -350,6 +357,9 @@ impl ActingField {
             let which = (score, beat.index, round);
             let start = at(beat.at_ms);
             for &(control, value) in beat.pose.iter().flat_map(|pose| &pose.targets) {
+                if !value.is_finite() {
+                    continue;
+                }
                 let known = self.posing.iter_mut();
                 if let Some(known) = known
                     .into_iter()
@@ -416,6 +426,17 @@ impl Posing {
 /// Up to `spread` more or less than 1.
 fn around(chance: Chance, spread: f64) -> f64 {
     1.0 - spread + 2.0 * spread * unit(chance)
+}
+
+impl Round {
+    /// Goes past the whole rounds that were over by `time`.
+    fn skip_to(&mut self, time: f64) {
+        let missed = ((time - self.at) / self.length).floor();
+        if missed.is_finite() && missed > 1.0 {
+            self.count = self.count.saturating_add(missed as u32);
+            self.at += missed * self.length;
+        }
+    }
 }
 
 /// One time round of a look's life: each beat a little early or late, larger or smaller, quicker or

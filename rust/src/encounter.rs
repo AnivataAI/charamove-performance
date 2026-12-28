@@ -126,7 +126,8 @@ pub struct Encounter {
 }
 
 impl Encounter {
-    /// A touch is now `touch`, she being seen to take it as `shown`.
+    /// A touch is now `touch`, she being seen to take it as `shown`. Ask [`Self::over`] first: touches
+    /// that had stopped by then, not yet asked after, would be told of as one with this.
     pub fn observe(&mut self, touch: &Observation, shown: Option<Reaction>, now_ms: f64) {
         match touch.moment {
             Moment::Cancel => self.cancel(),

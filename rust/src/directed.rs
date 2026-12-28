@@ -60,6 +60,7 @@ pub struct Held {
     pub pose: Option<BodyPose>,
     pub look: Option<Look>,
     pub shift: Shift,
+    /// The looks on the way, but not the one she is on her way to: a pose does not say whose it is.
     pub via: Vec<BodyPose>,
 }
 
@@ -68,6 +69,15 @@ pub struct Held {
 pub struct Driven {
     pub controls: PerControl<f64>,
     pub back_hair: f64,
+}
+
+/// How long she may take into a pose, in milliseconds.
+const TAKES_WITHIN_MS: [f64; 2] = [80.0, 2000.0];
+const HOLDS_AT_MOST_MS: f64 = 15_000.0;
+
+/// Whether `time` can be a moment on her clock: past thirty years a frame is too short to tell.
+fn on_the_clock(time: f64) -> bool {
+    time.abs() < 1e9
 }
 
 /// Looks with no feeling of their own.
@@ -243,7 +253,15 @@ impl Directed {
     /// Holds her as asked, from `time`. A host may ask the same every frame: it neither turns back
     /// to the first look on the way nor starts over. Once the hold has run out, the same asked again
     /// takes the pose up again, but not by way of those looks.
-    pub fn hold(&mut self, held: Held, time: f64, chance: Chance) {
+    ///
+    /// A pose is taken as far as each control goes; one with a number in it that is not one, not at
+    /// all.
+    pub fn hold(&mut self, mut held: Held, time: f64, chance: Chance) {
+        if !on_the_clock(time) {
+            return;
+        }
+        held.pose = held.pose.and_then(|pose| self.within(pose));
+        held.via = held.via.into_iter().filter_map(|pose| self.within(pose)).collect();
         let again = self.asked.as_ref() == Some(&held);
         if again && (self.route.is_some() || time < self.until) {
             return;
@@ -251,6 +269,17 @@ impl Directed {
         self.asked = Some(held.clone());
         let via = if again { Vec::new() } else { held.via.clone() };
         self.set_out(held, via, time, false, chance);
+    }
+
+    fn within(&self, mut pose: BodyPose) -> Option<BodyPose> {
+        for (control, value) in &mut pose.targets {
+            let range = self.ranges[*control];
+            *value = value.is_finite().then(|| value.clamp(range.min, range.max))?;
+        }
+        let timed = pose.transition_ms.is_finite() && pose.hold_ms.is_finite();
+        pose.transition_ms = pose.transition_ms.clamp(TAKES_WITHIN_MS[0], TAKES_WITHIN_MS[1]);
+        pose.hold_ms = pose.hold_ms.clamp(0.0, HOLDS_AT_MOST_MS);
+        timed.then_some(pose)
     }
 
     fn set_out(&mut self, held: Held, via: Vec<BodyPose>, time: f64, on_the_way: bool, chance: Chance) {
@@ -327,12 +356,14 @@ impl Directed {
 
     /// Plays a score over it, whose times are on the clock that says `now_ms` at `time`.
     pub fn play(&mut self, score: &Score, time: f64, now_ms: f64) {
-        self.acting.play(score, time, now_ms);
+        if on_the_clock(time) && now_ms.is_finite() {
+            self.acting.play(score, time, now_ms);
+        }
     }
 
     /// On to `time`, `dt` seconds after the last; `base` as she is without it.
     pub fn step(&mut self, dt: f64, time: f64, base: &Driven, chance: Chance) {
-        if !(dt > 0.0 && dt.is_finite()) {
+        if !(dt > 0.0 && dt.is_finite() && on_the_clock(time)) {
             return;
         }
         if let Some(Route { ahead, held, .. }) = self.route.take_if(|route| time >= route.at) {

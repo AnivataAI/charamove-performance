@@ -281,3 +281,53 @@ fn a_touch_is_seen_asked_about_and_told_as_on_the_web() {
     }
     assert!(Gesture::Hold.sustained() && !Gesture::Tap.sustained());
 }
+
+fn nod(id: &str, at: f64, extent: f64) -> Behavior<()> {
+    let timing = Timing {
+        start: at,
+        ready: at + 100.0,
+        stroke_start: at + 150.0,
+        stroke_peak: at + 200.0,
+        stroke_end: at + 300.0,
+        relax: Some(at + 600.0),
+        end: Some(at + 900.0),
+    };
+    Behavior {
+        id: id.into(),
+        timing,
+        extent,
+        tempo: 1.0,
+        what: (),
+    }
+}
+
+#[test]
+fn a_number_that_is_none_neither_ends_what_she_does_nor_keeps_it_going() {
+    let mut schedule = Schedule::default();
+    let plan = || vec![nod("a", 0.0, 1.0)];
+    schedule.frame(plan(), 250.0);
+    schedule.frame(plan(), f64::NAN);
+    schedule.frame(plan(), 260.0);
+    assert_eq!(schedule.behaviors().len(), 1);
+    // Let go of for one with no extent, it is gone in its time.
+    for frame in 0..60 {
+        schedule.frame(vec![nod("b", 300.0, f64::NAN)], 270.0 + f64::from(frame) * 16.0);
+    }
+    assert!(schedule.behaviors().iter().all(|(behavior, _)| behavior.id != "a"));
+}
+
+#[test]
+fn a_line_without_a_name_is_not_cut_off() {
+    let mut admission = Admission::default();
+    admission.cancel("");
+    let arriving = Arriving {
+        generation: None,
+        source: "reply",
+        message: Some(""),
+        run: None,
+        intent: None,
+        content: "{}",
+        once: true,
+    };
+    assert_eq!(admission.admits(&arriving), Ok(()));
+}

@@ -407,3 +407,106 @@ fn held_and_scored_she_moves_the_same() {
         }
     }
 }
+
+fn swaying(record: &Record) -> Directed {
+    let mut directed = Directed::new(ranges(record));
+    directed.set_controls(PerControl::of(|_| true));
+    let beat = LifeBeat {
+        at_ms: 500.0,
+        pose: Some(tilted(0.4)),
+        motion: None,
+    };
+    let life = Life {
+        period_ms: 6000.0,
+        beats: vec![beat],
+    };
+    let look = Look {
+        name: "dreamy".into(),
+        life: Some(life),
+    };
+    let held = Held {
+        look: Some(look),
+        ..held(tilted(0.2))
+    };
+    directed.hold(held, 0.0, &mut || 0.5);
+    directed
+}
+
+fn tilted(value: f64) -> BodyPose {
+    BodyPose {
+        targets: vec![(Control::HeadTilt, value)],
+        transition_ms: 300.0,
+        hold_ms: 0.0,
+    }
+}
+
+fn held(pose: BodyPose) -> Held {
+    Held {
+        pose: Some(pose),
+        look: None,
+        shift: Shift {
+            duration_ms: 400.0,
+            stagger_ms: 60.0,
+            pause_ms: 0.0,
+            damping: 1.0,
+            anticipation: 0.0,
+            arc: 0.0,
+            pass_ms: 200.0,
+            motion: None,
+        },
+        via: Vec::new(),
+    }
+}
+
+const FRAME: f64 = 1.0 / 60.0;
+
+/// Woken after a night, she goes on from there, without living through it first.
+#[test]
+fn a_long_sleep_is_not_made_up_for() {
+    let mut directed = swaying(&record());
+    let mut draws = 0;
+    let mut chance = || {
+        draws += 1;
+        0.5
+    };
+    let mut lives = |directed: &mut Directed, from: f64| {
+        let mut most: f64 = 0.0;
+        for frame in 0..720 {
+            directed.step(FRAME, from + f64::from(frame) * FRAME, &Driven::default(), &mut chance);
+            let mut driven = Driven::default();
+            directed.show(&mut driven, false, &Pose::default());
+            most = most.max(driven.controls[Control::HeadTilt]);
+        }
+        most
+    };
+    let before = lives(&mut directed, 0.0);
+    let after = lives(&mut directed, 40.0 * 3600.0);
+    assert!(before > 0.0 && (after - before).abs() < 0.05, "{before} {after}");
+    directed.step(FRAME, f64::INFINITY, &Driven::default(), &mut || 0.5);
+    directed.step(FRAME, 1e17, &Driven::default(), &mut || 0.5);
+    assert!(draws < 500, "{draws}");
+}
+
+#[test]
+fn what_is_no_pose_is_not_held_and_one_too_far_only_as_far_as_she_goes() {
+    let record = record();
+    let shown = |asked: &[f64]| {
+        let mut directed = Directed::new(ranges(&record));
+        directed.set_controls(PerControl::of(|_| true));
+        let mut driven = Driven::default();
+        for (turn, &value) in asked.iter().enumerate() {
+            for frame in 0..180 {
+                let time = turn as f64 * 3.0 + f64::from(frame) * FRAME;
+                directed.hold(held(tilted(value)), time, &mut || 0.5);
+                directed.step(FRAME, time, &Driven::default(), &mut || 0.5);
+            }
+            driven = Driven::default();
+            directed.show(&mut driven, false, &Pose::default());
+        }
+        driven.controls[Control::HeadTilt]
+    };
+    let most = ranges(&record)[Control::HeadTilt].max;
+    assert_eq!(shown(&[most * 9.0]), shown(&[most]));
+    let after = shown(&[f64::NAN, 0.3]);
+    assert!((after - shown(&[0.3])).abs() < 1e-6 && after != 0.0, "{after}");
+}

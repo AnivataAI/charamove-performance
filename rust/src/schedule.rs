@@ -3,6 +3,7 @@
 //! once no plan names it. Whoever admits new cues weighs them against these.
 
 use crate::beats::Timing;
+use crate::ease::moment;
 use crate::quality::finite_or;
 
 /// Where a behavior is.
@@ -43,6 +44,7 @@ pub struct Behavior<T> {
 
 impl<T> Behavior<T> {
     pub fn phase(&self, now_ms: f64) -> Phase {
+        let now_ms = moment(now_ms);
         let t = &self.timing;
         if now_ms < t.start {
             Phase::Planned
@@ -100,7 +102,8 @@ impl<T: Clone + PartialEq> Schedule<T> {
     /// Her plan as a whole at `now_ms`: what it adds begins, what it retimes moves as far as it can,
     /// and what it leaves out she lets go of. One that ended is gone.
     pub fn frame(&mut self, plan: Vec<Behavior<T>>, now_ms: f64) {
-        if self.plan != plan {
+        let now_ms = moment(now_ms);
+        if !(self.plan.len() == plan.len() && self.plan.iter().zip(&plan).all(|(was, is)| was.same(is))) {
             if !self.reconcile(&plan, now_ms) {
                 self.replace(&plan, now_ms);
             }
@@ -149,8 +152,7 @@ impl<T: Clone + PartialEq> Schedule<T> {
                         ..next.clone()
                     }
                 }
-                None if in_order(&points(&next.timing)) => self.held.push(Held::new(next, now_ms)),
-                None => {}
+                None => self.held.extend(Held::new(next, now_ms)),
             }
         }
         self.prune(now_ms);
@@ -162,9 +164,8 @@ impl<T: Clone + PartialEq> Schedule<T> {
         for held in &mut self.held {
             held.drop_at(now_ms);
         }
-        for next in plan.iter().filter(|next| in_order(&points(&next.timing))) {
-            let fresh = Held::new(next, now_ms);
-            match self.held.iter_mut().find(|held| held.behavior.id == next.id) {
+        for fresh in plan.iter().filter_map(|next| Held::new(next, now_ms)) {
+            match self.held.iter_mut().find(|held| held.behavior.id == fresh.behavior.id) {
                 Some(held) => *held = fresh,
                 None => self.held.push(fresh),
             }
@@ -178,12 +179,18 @@ impl<T: Clone + PartialEq> Schedule<T> {
 }
 
 impl<T: Clone> Held<T> {
-    fn new(behavior: &Behavior<T>, now_ms: f64) -> Held<T> {
-        Held {
-            behavior: behavior.clone(),
+    /// None when its points are not in order.
+    fn new(behavior: &Behavior<T>, now_ms: f64) -> Option<Held<T>> {
+        let points = points(&behavior.timing).map(|at| at.map(moment));
+        let behavior = Behavior {
+            timing: timing(points),
+            ..behavior.clone()
+        };
+        in_order(&points).then(|| Held {
             phase: behavior.phase(now_ms),
+            behavior,
             dropped: None,
-        }
+        })
     }
 }
 
@@ -205,6 +212,17 @@ impl<T> Held<T> {
         (t.relax, t.end) = (Some(now_ms), Some(now_ms + recovery));
         self.phase = Phase::Recovering;
         self.dropped = Some(from);
+    }
+}
+
+impl<T: PartialEq> Behavior<T> {
+    /// Whether both say the same, a number that is not one in the same place too.
+    fn same(&self, other: &Self) -> bool {
+        let bits = |it: &Self| {
+            let timing = points(&it.timing).map(|at| at.map(f64::to_bits));
+            (timing, it.extent.to_bits(), it.tempo.to_bits())
+        };
+        self.id == other.id && self.what == other.what && bits(self) == bits(other)
     }
 }
 
