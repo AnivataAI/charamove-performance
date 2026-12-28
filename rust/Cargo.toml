@@ -1,7 +1,7 @@
 [package]
 name = "charamove-performance"
 version = "0.1.0"
-description = "How a 2.5D figure moves over time, written once for every platform. So far: her mouth, from a line's text and its sound."
+description = "How a 2.5D figure moves over time, written once for every platform. So far: her mouth, from a line's text and its sound, and her idle life."
 edition = "2024"
 rust-version = "1.89"
 license = "Apache-2.0"
