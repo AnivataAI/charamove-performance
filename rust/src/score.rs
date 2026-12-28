@@ -349,6 +349,13 @@ pub struct Utterance {
     pub accents: Vec<(usize, f64)>,
 }
 
+impl Utterance {
+    /// When she says what is at `offset` in its text, in milliseconds into it.
+    pub fn said_at(&self, offset: usize) -> f64 {
+        time_at(self, self.text.nfkc().map(char::len_utf16).sum(), offset)
+    }
+}
+
 /// The score under way.
 #[derive(Debug, Clone)]
 struct Current {

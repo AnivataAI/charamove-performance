@@ -14,6 +14,8 @@ The figure's movement for platforms without a browser, written once. So far it h
 - **Her as a director has her**: what may be asked of her, a pose and a look held and how she gets from one to the next,
   and a score of beats, on her words or at a time, laid over it. The looks and how far each control goes are the
   performance contract's, which the caller reads and passes in.
+- **Her in the middle of things**: how what she does gives way to what comes, as far as it can still be moved; which
+  performances still reach her; what a pointer does on her; and what her host is asked, and told, of a contact.
 - **All of it on her at once**: everything that moves her landed on one face and pose a frame, each as far as it plays.
 
 The TypeScript in `../src` is what it is held to. `fixtures/` is what the TypeScript gives; `cargo test` compares every
@@ -22,7 +24,7 @@ finite numbers, and characters known to the Unicode version on both sides); the 
 sines may end a bit apart. To change either, change both sides and record again:
 
 ```sh
-RECORD_MOUTH=1 pnpm test   # or RECORD_IDLE=1, RECORD_SPEAKING=1, RECORD_COMPOSE=1, RECORD_PERFORMING=1, RECORD_DIRECTED=1
+RECORD_MOUTH=1 pnpm test   # or RECORD_IDLE=1, RECORD_SPEAKING=1, RECORD_COMPOSE=1, RECORD_PERFORMING=1, RECORD_DIRECTED=1, RECORD_INTERACTING=1
 cd rust && cargo test
 ```
 
