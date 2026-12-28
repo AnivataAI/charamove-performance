@@ -14,10 +14,13 @@
 //! - Her as she speaks: her mouth along a line with no sound to go by ([`line`]), a line's beats
 //!   ([`prosody`]), how each plays out ([`beats`]), what they do to her pose ([`speaking`]), and how
 //!   quickly she follows ([`quality`]). `tests/speaking.rs` holds them to `fixtures/speaking.json`.
+//! - All of it, her acting and her sticker faces landed on her once a frame ([`compose`]).
+//!   `tests/compose.rs` holds it to `fixtures/compose.json`.
 
 pub mod beats;
 pub mod chance;
 pub mod clips;
+pub mod compose;
 pub mod direction;
 pub mod ease;
 pub mod gate;
