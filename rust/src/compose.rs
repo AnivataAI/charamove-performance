@@ -197,6 +197,52 @@ pub struct Acting {
     pub bust: f64,
 }
 
+impl Acting {
+    fn parts(&mut self) -> [&mut f64; 24] {
+        let (pose, stickers) = (&mut self.pose, &mut self.stickers);
+        [
+            &mut pose.angle_x,
+            &mut pose.angle_y,
+            &mut pose.angle_z,
+            &mut pose.body,
+            &mut pose.arm_y,
+            &mut pose.arm_pos,
+            &mut pose.eye_x,
+            &mut pose.eye_y,
+            &mut pose.brow,
+            &mut self.brow_tilt,
+            &mut self.eye_open,
+            &mut self.iris,
+            &mut self.eye_smile,
+            &mut self.eye_wide,
+            &mut self.eye_dizzy,
+            &mut self.eye_squeeze,
+            &mut self.eye_cry,
+            &mut self.mouth_form,
+            &mut self.bust,
+            &mut stickers.anger,
+            &mut stickers.speechless,
+            &mut stickers.maniac,
+            &mut stickers.silly,
+            &mut stickers.lovestruck,
+        ]
+    }
+
+    /// `other` onto it, `amount` of it.
+    pub(crate) fn add(&mut self, other: &Acting, amount: f64) {
+        let mut other = *other;
+        for (value, other) in self.parts().into_iter().zip(other.parts()) {
+            *value += *other * amount;
+        }
+    }
+
+    pub(crate) fn scale(&mut self, amount: f64) {
+        for value in self.parts() {
+            *value *= amount;
+        }
+    }
+}
+
 /// How her sticker faces move her as they play (`StylizedExpressionMotion`).
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct StickerPose {

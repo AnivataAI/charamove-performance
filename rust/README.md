@@ -9,8 +9,12 @@ The figure's movement for platforms without a browser, written once. So far it h
   `direction` module, the Rust of `FigureDirection`).
 - **Her as she speaks**: her mouth along a line that has no sound to go by, how a voice's beats play out, what they do
   to her pose, and how quickly she follows. Which words are stressed, and with what gesture, the caller passes in.
-- **All of it on her at once**: everything that moves her, her acting and her sticker faces with it, landed on one face
-  and pose a frame, each as far as it plays. How her acting and her sticker faces move, the caller passes in.
+- **Her performing**: what each cue asks of her and how several are laid out, what a touch does to her, her sticker
+  faces acted out, and how she bears herself between.
+- **Her as a director has her**: what may be asked of her, a pose and a look held and how she gets from one to the next,
+  and a score of beats, on her words or at a time, laid over it. The looks and how far each control goes are the
+  performance contract's, which the caller reads and passes in.
+- **All of it on her at once**: everything that moves her landed on one face and pose a frame, each as far as it plays.
 
 The TypeScript in `../src` is what it is held to. `fixtures/` is what the TypeScript gives; `cargo test` compares every
 number, and `pnpm test` fails when a record is no longer what the TypeScript gives. The mouth is compared exactly (given
@@ -18,7 +22,7 @@ finite numbers, and characters known to the Unicode version on both sides); the 
 sines may end a bit apart. To change either, change both sides and record again:
 
 ```sh
-RECORD_MOUTH=1 pnpm test   # or RECORD_IDLE=1, RECORD_SPEAKING=1, RECORD_COMPOSE=1
+RECORD_MOUTH=1 pnpm test   # or RECORD_IDLE=1, RECORD_SPEAKING=1, RECORD_COMPOSE=1, RECORD_PERFORMING=1, RECORD_DIRECTED=1
 cd rust && cargo test
 ```
 
