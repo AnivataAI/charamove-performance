@@ -1,13 +1,26 @@
 //! How a figure moves over time, written once and run on every platform.
 //!
-//! So far her mouth: a line's text as a row of mouth shapes ([`visemes`]), how long it takes to
-//! say ([`timing`]), the row laid along the line's sound ([`timeline`]), and what a shape asks of
-//! the face ([`jaw`]). The numbers are the web's (`src/speech/`, `src/anime25drig/speechDriver.ts`)
-//! to the last bit, for finite numbers and characters both sides' Unicode versions know:
-//! `tests/mouth.rs` holds them to `fixtures/mouth.json`, which the web records.
+//! So far:
+//!
+//! - Her mouth: a line's text as a row of mouth shapes ([`visemes`]), how long it takes to say
+//!   ([`timing`]), the row laid along the line's sound ([`timeline`]), and what a shape asks of the
+//!   face ([`jaw`]). The numbers are the web's (`src/speech/`, `src/anime25drig/speechDriver.ts`) to
+//!   the last bit, for finite numbers and characters both sides' Unicode versions know:
+//!   `tests/mouth.rs` holds them to `fixtures/mouth.json`, which the web records.
+//! - Her idle life: her looking about ([`looks`]), her small clips ([`clips`]), her thinking pose
+//!   ([`thinking`]), and how much of each source of her pose plays ([`gate`]). What she does and when
+//!   is decided by whoever directs her ([`direction`]), what is left to chance is handed in
+//!   ([`chance`]). `tests/idle.rs` holds them to `fixtures/idle.json`, which the web records.
 
+pub mod chance;
+pub mod clips;
+pub mod direction;
+pub mod ease;
+pub mod gate;
 pub mod jaw;
+pub mod looks;
 mod text;
+pub mod thinking;
 pub mod timeline;
 pub mod timing;
 pub mod visemes;
