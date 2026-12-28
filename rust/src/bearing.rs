@@ -63,6 +63,42 @@ impl Posture {
     }
 }
 
+/// The band her mood is in (the contract's `moodBand`).
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash)]
+pub enum Band {
+    Floor,
+    Sad,
+    Tense,
+    Calm,
+    Excited,
+}
+
+impl Band {
+    /// Of a `mood` and how roused she is, each of 100.
+    pub fn of(mood: f64, arousal: f64) -> Band {
+        let roused = arousal >= 55.0;
+        if mood <= 10.0 {
+            Band::Floor
+        } else if mood < 55.0 {
+            if roused { Band::Tense } else { Band::Sad }
+        } else if roused {
+            Band::Excited
+        } else {
+            Band::Calm
+        }
+    }
+
+    pub fn name(self) -> &'static str {
+        match self {
+            Band::Floor => "floor",
+            Band::Sad => "sad",
+            Band::Tense => "tense",
+            Band::Calm => "calm",
+            Band::Excited => "excited",
+        }
+    }
+}
+
 /// How she bears herself, and with how much energy.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct Bearing {

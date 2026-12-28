@@ -22,10 +22,15 @@
 //!   how she gets from one to the next ([`directed`]), and a score of beats, on words or at a time
 //!   ([`score`]), laid over it ([`acting`]). `tests/directed.rs` holds them to
 //!   `fixtures/directed.json`.
+//! - What reaches her and what she is in the middle of: which performances she is given at all
+//!   ([`admission`]), her behaviors from start to end ([`schedule`]), what a pointer does on her
+//!   ([`gesture`]), and what is told of it ([`encounter`]). `tests/interacting.rs` holds them to
+//!   `fixtures/interacting.json`.
 //! - All of it, her acting and her sticker faces landed on her once a frame ([`compose`]).
 //!   `tests/compose.rs` holds it to `fixtures/compose.json`.
 
 pub mod acting;
+pub mod admission;
 pub mod bearing;
 pub mod beats;
 pub mod chance;
@@ -36,13 +41,16 @@ pub mod cues;
 pub mod directed;
 pub mod direction;
 pub mod ease;
+pub mod encounter;
 pub mod gate;
+pub mod gesture;
 pub mod jaw;
 pub mod line;
 pub mod looks;
 pub mod performing;
 pub mod prosody;
 pub mod quality;
+pub mod schedule;
 pub mod score;
 pub mod speaking;
 pub mod stylized;
