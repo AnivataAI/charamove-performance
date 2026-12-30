@@ -11,10 +11,12 @@ use crate::ease::{MinimumJerk, moment};
 #[derive(Debug, Clone, Copy, PartialEq, Default)]
 pub struct Look {
     pub angle_x: f64,
+    /// Up is positive.
     pub angle_y: f64,
     pub angle_z: f64,
     pub body: f64,
     pub eye_x: f64,
+    /// Down is positive, as in a look the picker gives: the other way from the head's.
     pub eye_y: f64,
 }
 
@@ -128,7 +130,7 @@ impl<P: GlancePicker> Looks<P> {
         let recruitment = smoothstep((gaze_x.hypot(gaze_y * 0.8) - 0.12) / 0.8);
         let head_share = (0.22 + 0.72 * recruitment) * within(chance, 0.86..1.0);
         let x = gaze_x * head_share * manner.turn_share;
-        let y = gaze_y * (0.35 + 0.5 * recruitment);
+        let y = -gaze_y * (0.35 + 0.5 * recruitment);
         let head_travel = (x - from.angle_x).hypot(y - from.angle_y);
         let eye_travel = (gaze_x - self.gaze[0].value).hypot(gaze_y - self.gaze[1].value);
         let eye_duration = SACCADE_FLOOR + eye_travel.min(1.8) * SACCADE_PER_UNIT;
@@ -210,7 +212,7 @@ impl<P: GlancePicker> Looks<P> {
             angle_z,
             body,
             eye_x: (self.gaze[0].sample(now) - angle_x * HEAD_GAZE_SHARE[0]).clamp(-1.0, 1.0),
-            eye_y: (self.gaze[1].sample(now) - angle_y * HEAD_GAZE_SHARE[1]).clamp(-1.0, 1.0),
+            eye_y: (self.gaze[1].sample(now) + angle_y * HEAD_GAZE_SHARE[1]).clamp(-1.0, 1.0),
         };
     }
 }

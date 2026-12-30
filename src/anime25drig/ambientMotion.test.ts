@@ -1,7 +1,7 @@
 import type { GlanceChoice, GlanceManner, GlancePicker } from '../figureDirection'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { AmbientMotionController } from './ambientMotion'
+import { AMBIENT_HEAD_GAZE_SHARE, AmbientMotionController } from './ambientMotion'
 
 const EYES_ONLY: GlanceManner = { turnShare: 0, pace: 1, rollAndTorso: false, rollScale: 0, rollWalk: 0, rollReach: 0, rollPace: 1, waitForRoll: false, waitForTorso: false }
 const BROAD: GlanceManner = { turnShare: 1, pace: 1, rollAndTorso: true, rollScale: 1, rollWalk: 0, rollReach: 1, rollPace: 1.35, waitForRoll: true, waitForTorso: true }
@@ -29,6 +29,19 @@ test('a look goes where the picker says, after its first wait', () => {
   assert.equal(calls.looks, 1)
   assert.ok(pose.angleX > 0.1, 'the head turns toward it')
   assert.ok(Math.abs(pose.body) > 0, 'and the torso follows a broad look')
+})
+
+test('looking up or down, the head goes the way the eyes do, and they end where the picker says', () => {
+  for (const gazeY of [0.6, -0.6]) {
+    const { glances } = picker({ gazeX: 0, gazeY }, BROAD)
+    const motion = new AmbientMotionController({ createGlancePicker: () => glances }, () => 0.5)
+    let pose = motion.sample(0, true)
+    for (let t = 0; t <= 3; t += 1 / 60) pose = motion.sample(t, true)
+    // The head's up is positive, the eyes' down is.
+    assert.ok(pose.angleY * gazeY < -0.1, `the head: ${pose.angleY}`)
+    assert.ok(pose.eyeY * gazeY > 0.1, `the eyes: ${pose.eyeY}`)
+    assert.ok(Math.abs(pose.eyeY - pose.angleY * AMBIENT_HEAD_GAZE_SHARE.y - gazeY) < 1e-6)
+  }
 })
 
 test('a look in an eyes-only manner leaves the head and the torso where they are', () => {
