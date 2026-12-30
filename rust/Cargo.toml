@@ -5,7 +5,7 @@ description = "How a 2.5D figure moves over time, written once for every platfor
 edition = "2024"
 rust-version = "1.89"
 license = "Apache-2.0"
-repository = "https://github.com/Myriad-You/charamove-performance"
+repository = "https://github.com/AnivataAI/charamove-performance"
 publish = false
 
 # Nothing here reads a clock, draws, plays sound or asks a model: whoever runs it hands those in.

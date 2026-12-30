@@ -15,7 +15,7 @@
   English · <a href="README.zh-CN.md">简体中文</a> · <a href="README.ja.md">日本語</a>
 </p>
 
-Charamove Performance decides how a **figure** moves over time. A figure is a flat drawing split into layers, which can turn its head, blink and speak, and whose hair and clothes swing as it moves. You send what is happening, such as a line of speech, music, a touch or a change of mood, and this library turns it into movement on every frame. The drawing itself is done by [Charamove Player](https://github.com/Myriad-You/charamove-player).
+Charamove Performance decides how a **figure** moves over time. A figure is a flat drawing split into layers, which can turn its head, blink and speak, and whose hair and clothes swing as it moves. You send what is happening, such as a line of speech, music, a touch or a change of mood, and this library turns it into movement on every frame. The drawing itself is done by [Charamove Player](https://github.com/AnivataAI/charamove-player).
 
 > **Pre-release.** Until 1.0, exported names and data formats may change between versions.
 
@@ -34,14 +34,14 @@ It does not turn a drawing into a figure, and it does not include a language mod
 The package is not on npm yet. Add it from Git, at the commit you want:
 
 ```sh
-pnpm add "github:Myriad-You/charamove-performance#<commit>"
+pnpm add "github:AnivataAI/charamove-performance#<commit>"
 ```
 
 It is TypeScript source under the package name `@myriad/figure`, so your project needs a bundler such as Vite. If you check types, install `@types/node` as well.
 
 ## Minimal example
 
-A figure is a `manifest.json` and an `atlas.png`. To try it without one of your own, copy both files from Charamove Player's [test figure](https://github.com/Myriad-You/charamove-player/tree/main/src/fixtures/test-figure) into `public/figure/`. The page needs a `<canvas>` with a size set in CSS.
+A figure is a `manifest.json` and an `atlas.png`. To try it without one of your own, copy both files from Charamove Player's [test figure](https://github.com/AnivataAI/charamove-player/tree/main/src/fixtures/test-figure) into `public/figure/`. The page needs a `<canvas>` with a size set in CSS.
 
 ```ts
 import { Anime25DPlayer, isAnime25DPlayback } from '@myriad/figure/anime25drig'
@@ -74,7 +74,7 @@ Idle movement and blinking start by themselves. If the figure only idles and doe
 
 | Project | Role | Licence |
 | --- | --- | --- |
-| [Charamove Player](https://github.com/Myriad-You/charamove-player) | Draws the figure: layers, head turns, physics, light | MIT |
+| [Charamove Player](https://github.com/AnivataAI/charamove-player) | Draws the figure: layers, head turns, physics, light | MIT |
 | Charamove Performance (this repository) | Decides how the figure moves over time | Apache-2.0 |
 
 ## Develop
@@ -88,7 +88,7 @@ pnpm check
 
 `pnpm check` runs the lint, the type check, the import rules and the tests.
 
-Bug reports and ideas are welcome as [issues](https://github.com/Myriad-You/charamove-performance/issues). For a bug, include your browser version and the steps.
+Bug reports and ideas are welcome as [issues](https://github.com/AnivataAI/charamove-performance/issues). For a bug, include your browser version and the steps.
 
 ## Licence
 
