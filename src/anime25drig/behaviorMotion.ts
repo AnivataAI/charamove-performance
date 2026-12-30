@@ -10,6 +10,7 @@ import { SPEECH_GESTURES } from '../speech/phraseGestures'
 import { SpeechFormTransition } from './speechFormTransition'
 
 export interface Anime25DMotionUnit {
+  /** Where she is touched and which way it moves, -1–1 across the picture and down it. */
   touch?: { x: number; y: number; strokeX: number; strokeY: number; caress?: number }
   behaviorId: string
   family: 'co-speech' | 'music' | 'performance' | 'touch'

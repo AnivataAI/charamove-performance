@@ -22,7 +22,7 @@ export function touchExpressionPatch(form: TouchReaction, amount: number,
   const toward = form === 'withdraw' ? -1 : form === 'hesitate' ? -0.4 : 1
   const spatial = {
     eyeX: x * amount * (0.32 - 0.12 * settled),
-    eyeY: -y * amount * (0.18 - 0.06 * settled),
+    eyeY: y * amount * (0.18 - 0.06 * settled),
     angleZ: toward * (x * 0.16 + strokeX * 0.09) * strength,
   }
   switch (form) {
