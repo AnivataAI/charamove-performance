@@ -1,4 +1,4 @@
-import type { MeropeRigManifest } from '@myriad-you/figure-player/contract'
+import type { MeropeRigManifest } from '@charamove/player/contract'
 import type { PlayerRun } from './playerHarness.fixture'
 import { Anime25DPlayer } from '../defaultDirection/figure'
 import { fakeCanvas, installFakeDom } from './playerHarness.fixture'

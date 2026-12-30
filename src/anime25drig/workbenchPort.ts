@@ -1,5 +1,5 @@
-import type { Anime25DDriver } from '@myriad-you/figure-player'
-import type { PoseCorrection, PoseCorrectionStagePick, PoseCorrectionSurface } from '@myriad-you/figure-player/workbench'
+import type { Anime25DDriver } from '@charamove/player'
+import type { PoseCorrection, PoseCorrectionStagePick, PoseCorrectionSurface } from '@charamove/player/workbench'
 import type { Anime25DDebugSnapshot } from './player'
 
 /**

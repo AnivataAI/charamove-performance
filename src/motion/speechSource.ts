@@ -1,4 +1,4 @@
-import type { MeropePerformanceEventDetail, PerformanceDirective } from '@myriad-you/figure-player/contract'
+import type { MeropePerformanceEventDetail, PerformanceDirective } from '@charamove/player/contract'
 import type { CoSpeechDirector } from '../figureDirection'
 import type { SpeechArticulation } from '../speech/articulation'
 import type { SpeechProsodyPlan } from '../speech/prosody'

@@ -6,7 +6,7 @@
 
 | 层级 | 所属包 / 仓库 | 许可 | 职责 |
 | --- | --- | --- | --- |
-| **渲染层** | [`@myriad-you/figure-player`](https://github.com/Myriad-You/charamove-player) | MIT | WebGL2 舞台、网格变形、头壳转头、物理结算、命中检测与姿势快照 |
+| **渲染层** | [`@charamove/player`](https://github.com/Myriad-You/charamove-player) | MIT | WebGL2 舞台、网格变形、头壳转头、物理结算、命中检测与姿势快照 |
 | **机制层（本仓库）** | `@myriad/figure` | Apache-2.0 | 表演驱动与行为协调（`anime25drig/`、`motion/`、`speech/`、`singing/`、`interaction/`、`events/`）、通道 `FigureChannel`、错误 `FigureError`、轨迹 `FigureTrace`、`FigureDirection` 接口与默认方向 `DEFAULT_DIRECTION` |
 
 ## 引入方式
@@ -178,7 +178,7 @@ window.addEventListener('pagehide', () => {
 
 从分层图片制作或诊断 rig 的工具（PSD 导入与后处理、图层诊断等）**不在本包实现中**。`./rig` 与 `./rig/node` 仍保留同名导出与完整函数签名，但实际调用时会统一返回错误码为 `rigToolsAbsent` 的 `FigureError`（参数 `tool` 为被调用的函数名；返回 Promise 的函数拒绝，其余同步抛出）。
 
-与此同时，播放既成 rig 包所需的词表、数据类型及校验函数（`isRigManifest`、`isLiveMeropeManifest` 等，转自渲染层 `@myriad-you/figure-player`）均完整保留。
+与此同时，播放既成 rig 包所需的词表、数据类型及校验函数（`isRigManifest`、`isLiveMeropeManifest` 等，转自渲染层 `@charamove/player`）均完整保留。
 
 ## 开发与检查
 

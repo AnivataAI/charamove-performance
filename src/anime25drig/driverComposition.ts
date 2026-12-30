@@ -1,6 +1,6 @@
 // The performance's half of the per-frame driver composition: poses, special expressions and speech landed on the
-// driver. The stage's own response and blink steps come from @myriad-you/figure-player/internals.
-import type { Anime25DDriver } from '@myriad-you/figure-player'
+// driver. The stage's own response and blink steps come from @charamove/player/internals.
+import type { Anime25DDriver } from '@charamove/player'
 import type { SingingGroovePose } from '../singing/singingGroove'
 import type { AmbientPose } from './ambientMotion'
 import type { PerformanceExpressionOffset } from './performanceExpression'
@@ -11,7 +11,7 @@ import type { CoSpeechExpressionOffset } from './speechExpression'
 import type { AutoSpeechPose } from './speechMotion'
 import type { StylizedExpressionMotion } from './stylizedExpressionMotion'
 import type { ThinkingMotionPose } from './thinkingMotion'
-import { IDENTITY_DRIVER } from '@myriad-you/figure-player'
+import { IDENTITY_DRIVER } from '@charamove/player'
 import { semanticRollMotionOffset, semanticVerticalMotionOffset, speechBrowMotionOffset, speechHeadMotionOffset } from './expressiveMotionEnvelope'
 import { applyPerformanceExpressionExtras, mixBoundedExpressionChannel, mixEyeOpen } from './performanceExpression'
 import { accumulateOccupancyOffset, accumulatePoseChannel } from './poseCompositor'

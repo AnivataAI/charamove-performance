@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { isLiveMeropeManifest } from '@myriad-you/figure-player/contract'
+import { isLiveMeropeManifest } from '@charamove/player/contract'
 import { mutate, mutateNumbers } from '../testing/fuzz.fixture'
 import { fixtureManifest } from '../testing/manifests.fixture'
 import { mulberry32 } from '../testing/random.fixture'

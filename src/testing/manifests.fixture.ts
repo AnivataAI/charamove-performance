@@ -1,6 +1,6 @@
-import type { Anime25DPlaybackV7 } from '@myriad-you/figure-player'
-import type { MeropeRigManifest } from '@myriad-you/figure-player/contract'
-import { CHARACTER_ASSET_PROFILES, RIG_IR_VERSION, RIG_SCHEMA_VERSION } from '@myriad-you/figure-player/contract'
+import type { Anime25DPlaybackV7 } from '@charamove/player'
+import type { MeropeRigManifest } from '@charamove/player/contract'
+import { CHARACTER_ASSET_PROFILES, RIG_IR_VERSION, RIG_SCHEMA_VERSION } from '@charamove/player/contract'
 
 // A small figure written out by hand: a few flat drawings for each of the face, eyes, brows, mouth shapes, hair,
 // torso and arms, one raised arm to wave with (and, standing, skirt and legs), with every block a package must carry set to plain values. It is

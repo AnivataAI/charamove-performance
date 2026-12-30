@@ -3,4 +3,4 @@
 
 export { compileRigPsdInNode } from '../defaultDirection/absentRigTools'
 export type { ImportLap, NodeRigPsdImport, NodeRigPsdImportOptions, PreparedAnime25DRigImport, RigPicture, RigPsdImportStage } from '../rigShapes'
-export type { AuthoredExpressionKind, DocumentTurnKeyforms } from '@myriad-you/figure-player/contract'
+export type { AuthoredExpressionKind, DocumentTurnKeyforms } from '@charamove/player/contract'

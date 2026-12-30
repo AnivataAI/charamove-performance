@@ -1,4 +1,4 @@
-import type { PerformanceCue, PerformanceDirective, SpeechPhrase } from '@myriad-you/figure-player/contract'
+import type { PerformanceCue, PerformanceDirective, SpeechPhrase } from '@charamove/player/contract'
 import type { PoseOccupancy } from './anime25drig/poseGate'
 import type { IdleMood, RandomActionName } from './anime25drig/randomAction'
 import type { ThinkingMotionPose } from './anime25drig/thinkingMotion'

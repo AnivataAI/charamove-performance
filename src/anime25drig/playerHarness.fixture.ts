@@ -1,4 +1,4 @@
-import { resetCachedAtlasImagesForTests } from '@myriad-you/figure-player/internals'
+import { resetCachedAtlasImagesForTests } from '@charamove/player/internals'
 import { mulberry32 } from '../testing/random.fixture'
 
 /** What a run of the player in Node showed. */

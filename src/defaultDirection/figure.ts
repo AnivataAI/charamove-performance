@@ -1,5 +1,5 @@
-import type { Anime25DPlaybackDocument } from '@myriad-you/figure-player'
-import type { MeropeRigManifest } from '@myriad-you/figure-player/contract'
+import type { Anime25DPlaybackDocument } from '@charamove/player'
+import type { MeropeRigManifest } from '@charamove/player/contract'
 import type { CoSpeechDirector, MusicDirection, PlayerDirection, RuntimeDirection } from '../figureDirection'
 import type { BehaviorSnapshot } from '../motion/behavior'
 import type { SpeechIntent } from '../motion/intents'
@@ -19,7 +19,7 @@ import { DEFAULT_DIRECTION } from './index'
 // The mechanism's parts a page builds, each taking the direction as its last argument, DEFAULT_DIRECTION when none
 // is given. The public entries export these.
 
-/** The stage (Anime25DStage from @myriad-you/figure-player) driven by her performance: speech, song, directed poses, behaviors and touch. */
+/** The stage (Anime25DStage from @charamove/player) driven by her performance: speech, song, directed poses, behaviors and touch. */
 export class Anime25DPlayer extends PlayerMechanism {
   constructor(
     canvas: HTMLCanvasElement,

@@ -1,6 +1,6 @@
 // Authoring a pose correction's patch on the head's shell: from where a point is at a pose to where it should be.
-import type { Anime25DShellEllipsoid } from '@myriad-you/figure-player/internals'
-import type { PoseCorrection } from '@myriad-you/figure-player/workbench'
+import type { Anime25DShellEllipsoid } from '@charamove/player/internals'
+import type { PoseCorrection } from '@charamove/player/workbench'
 
 /** Author from baseline/desired shell-local points at the SAME pose, before roll/blend. */
 export function poseCorrectionPatch(

@@ -1,7 +1,7 @@
 import type { CueIntent } from './performanceCueDefinitions'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { IDENTITY_DRIVER } from '@myriad-you/figure-player'
+import { IDENTITY_DRIVER } from '@charamove/player'
 import { completeBehaviorQuality } from './behaviorMotion'
 import { intentExpressionPatch, PERFORMANCE_CUE_DEFINITIONS } from './performanceCueDefinitions'
 import { PerformanceExpressionController } from './performanceExpression'

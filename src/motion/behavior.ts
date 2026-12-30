@@ -1,4 +1,4 @@
-import type { PerformanceCue, RigBehaviorFunction, RigBehaviorPhase } from '@myriad-you/figure-player/contract'
+import type { PerformanceCue, RigBehaviorFunction, RigBehaviorPhase } from '@charamove/player/contract'
 import type { TouchReaction } from '../interaction/touchReaction'
 import type { MusicMode } from '../singing/musicSignal'
 import type { SpeechGesture } from '../speech/phraseGestures'

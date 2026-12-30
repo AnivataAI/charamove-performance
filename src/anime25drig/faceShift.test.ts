@@ -1,9 +1,9 @@
-import type { Anime25DDriver } from '@myriad-you/figure-player'
-import type { BodyControl } from '@myriad-you/figure-player/contract'
+import type { Anime25DDriver } from '@charamove/player'
+import type { BodyControl } from '@charamove/player/contract'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { IDENTITY_DRIVER } from '@myriad-you/figure-player'
-import { BODY_CONTROLS, FACE_PRESETS, tierExtent } from '@myriad-you/figure-player/contract'
+import { IDENTITY_DRIVER } from '@charamove/player'
+import { BODY_CONTROLS, FACE_PRESETS, tierExtent } from '@charamove/player/contract'
 import { DirectedPoseController } from './directedPose'
 
 const FPS = 60

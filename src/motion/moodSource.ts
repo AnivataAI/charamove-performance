@@ -1,9 +1,9 @@
-import type { MeropeActivity, MoodBand } from '@myriad-you/figure-player/contract'
+import type { MeropeActivity, MoodBand } from '@charamove/player/contract'
 import type { StandingPolicy } from '../figureDirection'
 import type { RigBearing } from './bearing'
 import type { MotionLeaseHandle, RigMotionCoordinator } from './coordinator'
 import type { MoodIntent } from './intents'
-import { moodBand } from '@myriad-you/figure-player/contract'
+import { moodBand } from '@charamove/player/contract'
 
 const DEFAULT_MOOD = 70
 const DEFAULT_AROUSAL = 48

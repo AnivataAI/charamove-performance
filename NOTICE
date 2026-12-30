@@ -19,10 +19,10 @@ Revision 1644759cd451ab82065e2bf57b21fe806e2be334
 
 The code that follows these two projects (layer binding, deformation and fade,
 the eye masks and iris rebound, the head-shell, hair-line and torso
-projections) is in the dependency @myriad-you/figure-player, which names the
+projections) is in the dependency @charamove/player, which names the
 files it follows in its own NOTICE. This package drives that runtime. The
 driver parameters it writes each frame are the player's, which grew out of
-Anime2.5DRig's runtime parameters (20 of its 80 keep Anime2.5DRig's names:
+Anime2.5DRig's runtime parameters (20 of its 86 keep Anime2.5DRig's names:
 bangs, bust, arm, iris, eye and mouth shape and easing, hair physics); the
 poses it composes use Anime2.5DRig's angleX/angleY/angleZ, eyeX/eyeY, brow and
 mouth names; and its test manifests (src/testing/manifests.fixture.ts) carry
@@ -31,7 +31,7 @@ package carries. The rest (the performance runtime, the default direction, the
 entries and the tests) is this package's own.
 
 --------------------------------------------------------------------------------
-The dependencies listed in package.json (@myriad-you/figure-player, ag-psd,
+The dependencies listed in package.json (@charamove/player, ag-psd,
 fast-png, jpeg-js, pinyin-pro and the development tools) are not included in
 this package; each is installed from its own release under its own licence.
 So are the crates listed in rust/Cargo.toml (unicode-normalization,

@@ -1,9 +1,9 @@
-import type { Anime25DPlaybackV7 } from '@myriad-you/figure-player'
-import type { MeropeRigManifest } from '@myriad-you/figure-player/contract'
+import type { Anime25DPlaybackV7 } from '@charamove/player'
+import type { MeropeRigManifest } from '@charamove/player/contract'
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { ANIME25D_PLAYBACK_VERSIONS_READ, readAnime25DPlayback, writeAnime25DPlayback } from '@myriad-you/figure-player'
-import { isLiveMeropeManifest } from '@myriad-you/figure-player/contract'
+import { ANIME25D_PLAYBACK_VERSIONS_READ, readAnime25DPlayback, writeAnime25DPlayback } from '@charamove/player'
+import { isLiveMeropeManifest } from '@charamove/player/contract'
 import { fixtureManifest } from '../testing/manifests.fixture'
 import { playManifestWithDefaultDirection } from './defaultPlayerRun.fixture'
 

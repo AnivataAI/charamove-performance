@@ -1,4 +1,4 @@
-import type { MeropeStateEventDetail } from '@myriad-you/figure-player/contract'
+import type { MeropeStateEventDetail } from '@charamove/player/contract'
 import type { FigureTrace } from './trace'
 import { NO_TRACE } from './trace'
 
