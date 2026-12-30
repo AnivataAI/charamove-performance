@@ -12,7 +12,7 @@ pub struct GlanceMoment {
     /// The turn edge this look answers, she having just started or finished speaking; none for an idle look.
     pub turn: Option<TurnEdge>,
     pub speaking: bool,
-    /// Where her eyes are aimed now, -1 to 1 in rig space.
+    /// Where her eyes are aimed now, -1 to 1 in rig space; down is positive.
     pub gaze_x: f64,
     pub gaze_y: f64,
 }
@@ -48,7 +48,7 @@ pub struct GlanceManner {
 /// Where she looks next, and how.
 #[derive(Debug, Clone, Copy, PartialEq)]
 pub struct GlanceChoice {
-    /// Where her eyes go, -1 to 1 in rig space; the head and torso follow.
+    /// Where her eyes go, -1 to 1 in rig space, down positive; the head and torso follow.
     pub gaze_x: f64,
     pub gaze_y: f64,
     pub manner: GlanceManner,

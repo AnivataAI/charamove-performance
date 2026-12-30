@@ -3,10 +3,12 @@ import { MinimumJerkMotion } from '../math/minimumJerk'
 
 export interface AmbientPose {
   angleX: number
+  /** Up is positive. */
   angleY: number
   angleZ: number
   body: number
   eyeX: number
+  /** Down is positive, as in a look the picker gives: the other way from the head's. */
   eyeY: number
 }
 
@@ -127,7 +129,7 @@ export class AmbientMotionController {
     const recruitment = smoothstep((eccentricity - 0.12) / 0.8)
     const headShare = (0.22 + 0.72 * recruitment) * this.range(0.86, 1)
     const x = this.targetX * headShare * manner.turnShare
-    const y = this.targetY * (0.35 + 0.5 * recruitment)
+    const y = -this.targetY * (0.35 + 0.5 * recruitment)
     const headTravel = Math.hypot(x - this.output.angleX, y - this.output.angleY)
     const eyeTravel = Math.hypot(
       this.targetX - this.gazeX.value,
@@ -202,7 +204,7 @@ export class AmbientMotionController {
       1,
     )
     this.output.eyeY = clamp(
-      this.gazeY.sample(now) - this.output.angleY * AMBIENT_HEAD_GAZE_SHARE.y,
+      this.gazeY.sample(now) + this.output.angleY * AMBIENT_HEAD_GAZE_SHARE.y,
       -1,
       1,
     )

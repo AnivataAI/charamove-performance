@@ -89,7 +89,7 @@ export interface GlanceMoment {
   /** The turn edge this look answers: she has just started speaking, or just finished; null for an idle look. */
   turn: 'start' | 'end' | null
   speaking: boolean
-  /** Where her eyes are aimed now, -1–1 in rig space. */
+  /** Where her eyes are aimed now, -1–1 in rig space; down is positive. */
   gazeX: number
   gazeY: number
 }
@@ -117,7 +117,7 @@ export interface GlanceManner {
 
 /** Where she looks next, and how. */
 export interface GlanceChoice {
-  /** Where her eyes go, -1–1 in rig space; the head and torso follow as the mechanism moves them. */
+  /** Where her eyes go, -1–1 in rig space, down positive; the head and torso follow as the mechanism moves them. */
   gazeX: number
   gazeY: number
   manner: Readonly<GlanceManner>
