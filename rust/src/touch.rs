@@ -65,7 +65,7 @@ pub fn acting(reaction: Reaction, amount: f64, contact: &Contact, age: f64) -> A
     };
     let pose = Pose {
         eye_x: x * amount * (0.32 - 0.12 * settled),
-        eye_y: -y * amount * (0.18 - 0.06 * settled),
+        eye_y: y * amount * (0.18 - 0.06 * settled),
         angle_z: toward * (x * 0.16 + stroke_x * 0.09) * strength,
         ..Pose::default()
     };
