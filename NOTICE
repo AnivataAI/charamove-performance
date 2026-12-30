@@ -22,7 +22,7 @@ the eye masks and iris rebound, the head-shell, hair-line and torso
 projections) is in the dependency @charamove/player, which names the
 files it follows in its own NOTICE. This package drives that runtime. The
 driver parameters it writes each frame are the player's, which grew out of
-Anime2.5DRig's runtime parameters (20 of its 80 keep Anime2.5DRig's names:
+Anime2.5DRig's runtime parameters (20 of its 86 keep Anime2.5DRig's names:
 bangs, bust, arm, iris, eye and mouth shape and easing, hair physics); the
 poses it composes use Anime2.5DRig's angleX/angleY/angleZ, eyeX/eyeY, brow and
 mouth names; and its test manifests (src/testing/manifests.fixture.ts) carry
