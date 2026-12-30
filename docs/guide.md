@@ -6,12 +6,12 @@
 
 | 层级 | 所属包 / 仓库 | 许可 | 职责 |
 | --- | --- | --- | --- |
-| **渲染层** | [`@charamove/player`](https://github.com/Myriad-You/charamove-player) | MIT | WebGL2 舞台、网格变形、头壳转头、物理结算、命中检测与姿势快照 |
+| **渲染层** | [`@charamove/player`](https://github.com/AnivataAI/charamove-player) | MIT | WebGL2 舞台、网格变形、头壳转头、物理结算、命中检测与姿势快照 |
 | **机制层（本仓库）** | `@myriad/figure` | Apache-2.0 | 表演驱动与行为协调（`anime25drig/`、`motion/`、`speech/`、`singing/`、`interaction/`、`events/`）、通道 `FigureChannel`、错误 `FigureError`、轨迹 `FigureTrace`、`FigureDirection` 接口与默认方向 `DEFAULT_DIRECTION` |
 
 ## 引入方式
 
-本包目前未发布到 npm，外部项目通过 Git 依赖（`github:Myriad-You/charamove-performance#<提交>`）或工作区子模块直接引入 TypeScript 源码：
+本包目前未发布到 npm，外部项目通过 Git 依赖（`github:AnivataAI/charamove-performance#<提交>`）或工作区子模块直接引入 TypeScript 源码：
 
 - **默认方向开箱即用**：直接使用 `./anime25drig`、`./motion`、`./speech` 等标准入口，内部会自动接好 `DEFAULT_DIRECTION`。
 - **接入自定义方向**：通过 `./direction` 实现 `FigureDirection` 接口，并从 `./shared/*`（`./shared/anime25drig`、`./shared/motion`、`./shared/speech`、`./shared/testing`）取用未绑定默认方向的纯机制模块自行组装。

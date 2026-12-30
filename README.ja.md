@@ -15,7 +15,7 @@
   <a href="README.md">English</a> · <a href="README.zh-CN.md">简体中文</a> · 日本語
 </p>
 
-Charamove Performance は、**フィギュア**が時間とともにどう動くかを決めます。フィギュアは、平面のイラストをレイヤーに分けて動くようにした 2.5D キャラクターで、顔の向きを変え、まばたきし、話します。髪や服も動きに合わせて揺れます。台詞、音楽、タッチ、気分の変化などを伝えると、毎フレームの動きに変換します。描画は [Charamove Player](https://github.com/Myriad-You/charamove-player) が行います。
+Charamove Performance は、**フィギュア**が時間とともにどう動くかを決めます。フィギュアは、平面のイラストをレイヤーに分けて動くようにした 2.5D キャラクターで、顔の向きを変え、まばたきし、話します。髪や服も動きに合わせて揺れます。台詞、音楽、タッチ、気分の変化などを伝えると、毎フレームの動きに変換します。描画は [Charamove Player](https://github.com/AnivataAI/charamove-player) が行います。
 
 > **プレリリース版です。** 1.0 までは、公開している名前やデータ形式がバージョンによって変わることがあります。
 
@@ -34,14 +34,14 @@ Charamove Performance は、**フィギュア**が時間とともにどう動く
 npm ではまだ公開していません。コミットを指定して Git から追加します。
 
 ```sh
-pnpm add "github:Myriad-You/charamove-performance#<コミット>"
+pnpm add "github:AnivataAI/charamove-performance#<コミット>"
 ```
 
 パッケージ名は `@myriad/figure` で、中身は TypeScript のソースです。Vite などのバンドラーが必要です。型チェックを行う場合は `@types/node` も追加してください。
 
 ## 最小の例
 
-フィギュアは `manifest.json` と `atlas.png` の二つのファイルです。手元にない場合は、Charamove Player の[テスト用フィギュア](https://github.com/Myriad-You/charamove-player/tree/main/src/fixtures/test-figure)の両ファイルを `public/figure/` にコピーして試せます。ページには、CSS で大きさを指定した `<canvas>` が必要です。
+フィギュアは `manifest.json` と `atlas.png` の二つのファイルです。手元にない場合は、Charamove Player の[テスト用フィギュア](https://github.com/AnivataAI/charamove-player/tree/main/src/fixtures/test-figure)の両ファイルを `public/figure/` にコピーして試せます。ページには、CSS で大きさを指定した `<canvas>` が必要です。
 
 ```ts
 import { Anime25DPlayer, isAnime25DPlayback } from '@myriad/figure/anime25drig'
@@ -74,7 +74,7 @@ player.enqueueSpeechText('Hello, nice to meet you.', 'en')
 
 | プロジェクト | 役割 | ライセンス |
 | --- | --- | --- |
-| [Charamove Player](https://github.com/Myriad-You/charamove-player) | フィギュアの描画：レイヤー、顔の向き、物理計算、光 | MIT |
+| [Charamove Player](https://github.com/AnivataAI/charamove-player) | フィギュアの描画：レイヤー、顔の向き、物理計算、光 | MIT |
 | Charamove Performance（このリポジトリ） | 時間とともにどう動くかの決定 | Apache-2.0 |
 
 ## 開発
@@ -88,7 +88,7 @@ pnpm check
 
 `pnpm check` は、リント、型チェック、インポート規則の確認、テストを実行します。
 
-不具合の報告や提案は [issue](https://github.com/Myriad-You/charamove-performance/issues) で歓迎します。不具合の報告には、ブラウザのバージョンと手順を添えてください。
+不具合の報告や提案は [issue](https://github.com/AnivataAI/charamove-performance/issues) で歓迎します。不具合の報告には、ブラウザのバージョンと手順を添えてください。
 
 ## ライセンス
 

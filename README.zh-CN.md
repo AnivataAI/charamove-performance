@@ -15,7 +15,7 @@
   <a href="README.md">English</a> · 简体中文 · <a href="README.ja.md">日本語</a>
 </p>
 
-Charamove Performance 决定**形象**随时间怎样动。形象是把平面立绘分成图层后做成的 2.5D 角色，能转头、眨眼、说话，头发和衣服会随动作摆动。你把正在发生的事告诉它，例如一句台词、音乐、一次触摸或心情变化，它会换算成每一帧的动作。画面由 [Charamove Player](https://github.com/Myriad-You/charamove-player) 绘制。
+Charamove Performance 决定**形象**随时间怎样动。形象是把平面立绘分成图层后做成的 2.5D 角色，能转头、眨眼、说话，头发和衣服会随动作摆动。你把正在发生的事告诉它，例如一句台词、音乐、一次触摸或心情变化，它会换算成每一帧的动作。画面由 [Charamove Player](https://github.com/AnivataAI/charamove-player) 绘制。
 
 > **预发布版本。** 1.0 之前，导出的名称和数据格式可能随版本变化。
 
@@ -34,14 +34,14 @@ Charamove Performance 决定**形象**随时间怎样动。形象是把平面立
 目前没有发布到 npm，请从 Git 安装，并指定提交：
 
 ```sh
-pnpm add "github:Myriad-You/charamove-performance#<提交>"
+pnpm add "github:AnivataAI/charamove-performance#<提交>"
 ```
 
 包名是 `@myriad/figure`，内容是 TypeScript 源码，项目需要使用 Vite 等打包工具。如果要做类型检查，还需安装 `@types/node`。
 
 ## 最小示例
 
-一个形象由 `manifest.json` 和 `atlas.png` 组成。手上没有形象时，可以把 Charamove Player 的[测试形象](https://github.com/Myriad-You/charamove-player/tree/main/src/fixtures/test-figure)的这两个文件复制到 `public/figure/` 试用。页面上要有一个用 CSS 设好尺寸的 `<canvas>`。
+一个形象由 `manifest.json` 和 `atlas.png` 组成。手上没有形象时，可以把 Charamove Player 的[测试形象](https://github.com/AnivataAI/charamove-player/tree/main/src/fixtures/test-figure)的这两个文件复制到 `public/figure/` 试用。页面上要有一个用 CSS 设好尺寸的 `<canvas>`。
 
 ```ts
 import { Anime25DPlayer, isAnime25DPlayback } from '@myriad/figure/anime25drig'
@@ -74,7 +74,7 @@ player.enqueueSpeechText('Hello, nice to meet you.', 'en')
 
 | 项目 | 作用 | 许可 |
 | --- | --- | --- |
-| [Charamove Player](https://github.com/Myriad-You/charamove-player) | 绘制形象：图层、转头、物理、光照 | MIT |
+| [Charamove Player](https://github.com/AnivataAI/charamove-player) | 绘制形象：图层、转头、物理、光照 | MIT |
 | Charamove Performance（本仓库） | 决定形象随时间怎样动 | Apache-2.0 |
 
 ## 开发
@@ -88,7 +88,7 @@ pnpm check
 
 `pnpm check` 依次运行代码规范检查、类型检查、导入规则检查和测试。
 
-欢迎通过 [issue](https://github.com/Myriad-You/charamove-performance/issues) 报告问题和提出建议。报告问题时请写明浏览器版本和操作步骤。
+欢迎通过 [issue](https://github.com/AnivataAI/charamove-performance/issues) 报告问题和提出建议。报告问题时请写明浏览器版本和操作步骤。
 
 ## 许可
 
