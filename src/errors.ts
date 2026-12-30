@@ -1,5 +1,5 @@
-import type { FigureErrorCode as StageErrorCode } from '@myriad-you/figure-player'
-import { FigureError as StageError } from '@myriad-you/figure-player'
+import type { FigureErrorCode as StageErrorCode } from '@charamove/player'
+import { FigureError as StageError } from '@charamove/player'
 import { formatTemplate } from './formatTemplate'
 
 /**

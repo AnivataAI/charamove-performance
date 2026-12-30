@@ -1,4 +1,4 @@
-import type { MeropeRigManifest } from '@myriad-you/figure-player/contract'
+import type { MeropeRigManifest } from '@charamove/player/contract'
 import type { GoldenBuild, GoldenRecord, GoldenResult } from './goldenRun.fixture'
 import assert from 'node:assert/strict'
 import fs from 'node:fs'

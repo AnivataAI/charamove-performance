@@ -1,4 +1,4 @@
-import { CHARACTER_ASSET_PROFILES } from '@myriad-you/figure-player/contract'
+import { CHARACTER_ASSET_PROFILES } from '@charamove/player/contract'
 
 export interface Anime25DCapabilityLayer {
   id: string

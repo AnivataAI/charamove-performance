@@ -1,5 +1,5 @@
-import type { BodyControl, FaceShift } from '@myriad-you/figure-player/contract'
-import { BODY_CONTROLS } from '@myriad-you/figure-player/contract'
+import type { BodyControl, FaceShift } from '@charamove/player/contract'
+import { BODY_CONTROLS } from '@charamove/player/contract'
 import { mappedControlValue } from './actingField'
 
 /**

@@ -1,4 +1,4 @@
-import type { Anime25DDriver } from '@myriad-you/figure-player'
+import type { Anime25DDriver } from '@charamove/player'
 
 type SpeechOwnedDriver = Pick<Anime25DDriver, 'eyeSmile' | 'lipCurve' | 'jaw' | 'talking'>
 

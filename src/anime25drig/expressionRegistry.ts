@@ -1,5 +1,5 @@
-import type { Anime25DDriver } from '@myriad-you/figure-player'
-import type { Anime25DFade } from '@myriad-you/figure-player/internals'
+import type { Anime25DDriver } from '@charamove/player'
+import type { Anime25DFade } from '@charamove/player/internals'
 
 export type StylizedExpressionKey = Extract<
   keyof Anime25DDriver,

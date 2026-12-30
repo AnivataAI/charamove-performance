@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
-import { poseFromJSON, readAnime25DPlayback, FIGURE_ERROR_TEXT as STAGE_ERROR_TEXT, FigureError as StageError } from '@myriad-you/figure-player'
+import { poseFromJSON, readAnime25DPlayback, FIGURE_ERROR_TEXT as STAGE_ERROR_TEXT, FigureError as StageError } from '@charamove/player'
 import { FIGURE_ERROR_TEXT, FigureError, isFigureErrorCode } from './errors'
 import { formatTemplate } from './formatTemplate'
 

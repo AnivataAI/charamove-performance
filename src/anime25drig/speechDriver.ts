@@ -1,4 +1,4 @@
-import type { Anime25DDriver } from '@myriad-you/figure-player'
+import type { Anime25DDriver } from '@charamove/player'
 import type { SpeechArticulation } from '../speech/articulation'
 
 type EnergyDriverPatch = Pick<

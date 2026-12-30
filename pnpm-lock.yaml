@@ -8,9 +8,9 @@ importers:
 
   .:
     dependencies:
-      '@myriad-you/figure-player':
-        specifier: 0.5.3
-        version: 0.5.3
+      '@charamove/player':
+        specifier: 0.5.4
+        version: 0.5.4
       ag-psd:
         specifier: ^31.0.3
         version: 31.0.3
@@ -146,6 +146,9 @@ packages:
 
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
+
+  '@charamove/player@0.5.4':
+    resolution: {integrity: sha512-QydxnyZuJKvzyG18rebTLqptrPyo2EIueFk82qydK4wWTUsTgxDMc34UQ+fMo3bPNtzOKoAOzS+qqNPZxIvJMQ==}
 
   '@clack/core@1.5.1':
     resolution: {integrity: sha512-iHTrHA8MtVuLl2TfZySmcKv1qO2PoyC9Z7pfSDozEuV5vtY3/wcOPKJXlqJ5Oq2Cx5DDGQGAMVx6HZfRRoVEbQ==}
@@ -587,9 +590,6 @@ packages:
 
   '@keyv/serialize@1.1.1':
     resolution: {integrity: sha512-dXn3FZhPv0US+7dtJsIi2R+c7qWYiReoEh5zUntWCf4oSpMNib8FDhSoed6m3QyZdx5hK7iLFkYk3rNxwt8vTA==}
-
-  '@myriad-you/figure-player@0.5.3':
-    resolution: {integrity: sha512-xz8Pwc2PRLw1s8seJbc6aT1q5HirJ+kFSLBHoEd8briwTmqB2OMeGTOfTTq6z+sFf0Qiwwtv/Cy5JgfsLZAGXA==}
 
   '@ota-meshi/ast-token-store@0.3.0':
     resolution: {integrity: sha512-XRO0zi2NIUKq2lUk3T1ecFSld1fMWRKE6naRFGkgkdeosx7IslyUKNv5Dcb5PJTja9tHJoFu0v/7yEpAkrkrTg==}
@@ -2125,6 +2125,8 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
+  '@charamove/player@0.5.4': {}
+
   '@clack/core@1.5.1':
     dependencies:
       fast-wrap-ansi: 0.2.2
@@ -2444,8 +2446,6 @@ snapshots:
       keyv: 5.6.0
 
   '@keyv/serialize@1.1.1': {}
-
-  '@myriad-you/figure-player@0.5.3': {}
 
   '@ota-meshi/ast-token-store@0.3.0': {}
 

@@ -1,5 +1,5 @@
-import type { AuthoredExpressionKind, CharacterAssetProfile, DocumentTurnKeyforms, MeropeRigImportSource, RigRect } from '@myriad-you/figure-player/contract'
-import type { ArmVariantGesture } from '@myriad-you/figure-player/internals'
+import type { AuthoredExpressionKind, CharacterAssetProfile, DocumentTurnKeyforms, MeropeRigImportSource, RigRect } from '@charamove/player/contract'
+import type { ArmVariantGesture } from '@charamove/player/internals'
 
 // What rig tools take and give, and the colours a page shows their reconciliation in: a page names these whether or
 // not the tools are in the build. The tools themselves are not here.

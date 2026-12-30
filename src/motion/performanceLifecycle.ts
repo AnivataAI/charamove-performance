@@ -1,4 +1,4 @@
-import type { MeropePerformanceEventDetail, PerformanceDirective } from '@myriad-you/figure-player/contract'
+import type { MeropePerformanceEventDetail, PerformanceDirective } from '@charamove/player/contract'
 import type { MeropeSpeechEventDetail } from '../speech/speechEvents'
 import { FigureChannel } from '../channel'
 

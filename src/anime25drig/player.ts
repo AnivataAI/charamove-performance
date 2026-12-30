@@ -1,7 +1,7 @@
-import type { Anime25DArmAim, Anime25DArmSide, Anime25DDriver, Anime25DDriving, Anime25DInspection, Anime25DMotionEnvelopeProfile, Anime25DPlaybackDocument, Anime25DPose, FigureLight, ResolvedFigureLight, Anime25DDebugSnapshot as StageDebugSnapshot, VisibleTouchHit } from '@myriad-you/figure-player'
-import type { MeropeRigManifest, PerformanceBaseline } from '@myriad-you/figure-player/contract'
+import type { Anime25DArmAim, Anime25DArmSide, Anime25DDriver, Anime25DDriving, Anime25DInspection, Anime25DMotionEnvelopeProfile, Anime25DPlaybackDocument, Anime25DPose, FigureLight, ResolvedFigureLight, Anime25DDebugSnapshot as StageDebugSnapshot, VisibleTouchHit } from '@charamove/player'
+import type { MeropeRigManifest, PerformanceBaseline } from '@charamove/player/contract'
 
-import type { PoseCorrection, PoseCorrectionStageSource } from '@myriad-you/figure-player/workbench'
+import type { PoseCorrection, PoseCorrectionStageSource } from '@charamove/player/workbench'
 
 import type { PlayerDirection } from '../figureDirection'
 import type { PresentedTouchReaction } from '../interaction/touchReaction'
@@ -11,9 +11,9 @@ import type { SpeechProsodyPlan } from '../speech/prosody'
 import type { FigureTrace } from '../trace'
 import type { Anime25DMotionUnit } from './behaviorMotion'
 import type { MotionComposerInput, MotionFigure } from './motionComposer'
-import { Anime25DClosedEyePresentation, Anime25DIrisRebound, Anime25DStage, IDENTITY_DRIVER } from '@myriad-you/figure-player'
+import { Anime25DClosedEyePresentation, Anime25DIrisRebound, Anime25DStage, IDENTITY_DRIVER } from '@charamove/player'
 
-import { sanitizeDriverPatch } from '@myriad-you/figure-player/internals'
+import { sanitizeDriverPatch } from '@charamove/player/internals'
 import { IDLE_MOTION_POLICY } from '../motion/policy'
 import { boundRigCapabilities } from '../motion/rigStateSummary'
 
@@ -29,9 +29,9 @@ import { baselineDriverPatch, restEnergyDriverPatch } from './performanceMotion'
 export interface Anime25DDebugSnapshot extends StageDebugSnapshot {
   motionEnvelope: StageDebugSnapshot['motionEnvelope'] & { transferredEnergy: number }
 }
-export type { Anime25DInspection, Anime25DLayerView, Anime25DPoint } from '@myriad-you/figure-player'
+export type { Anime25DInspection, Anime25DLayerView, Anime25DPoint } from '@charamove/player'
 
-/** The stage (Anime25DStage from @myriad-you/figure-player) driven by her performance: speech, song, directed poses, behaviors and touch. */
+/** The stage (Anime25DStage from @charamove/player) driven by her performance: speech, song, directed poses, behaviors and touch. */
 export class Anime25DPlayer {
   private readonly stage: Anime25DStage<MotionFigure>
   private motionCapabilities: readonly string[] = []

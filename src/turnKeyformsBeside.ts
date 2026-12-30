@@ -1,4 +1,4 @@
-import type { DocumentTurnKeyforms } from '@myriad-you/figure-player/contract'
+import type { DocumentTurnKeyforms } from '@charamove/player/contract'
 
 // Keyed by the file object, held weakly: a file dropped by the page takes its keys with it.
 const keyed = new WeakMap<Blob, DocumentTurnKeyforms>()

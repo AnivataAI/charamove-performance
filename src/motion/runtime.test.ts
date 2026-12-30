@@ -1,4 +1,4 @@
-import type { PerformanceDirective } from '@myriad-you/figure-player/contract'
+import type { PerformanceDirective } from '@charamove/player/contract'
 import type { MusicMotionSource } from '../defaultDirection/figure'
 import type { SingingFrame } from './musicSource'
 import assert from 'node:assert/strict'

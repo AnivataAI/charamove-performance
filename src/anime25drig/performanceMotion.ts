@@ -1,6 +1,6 @@
-import type { Anime25DDriver } from '@myriad-you/figure-player'
-import type { PerformanceBaseline } from '@myriad-you/figure-player/contract'
-import { DEFAULT_FRONT_HAIR_SWAY, DEFAULT_REAR_HAIR_SWAY } from '@myriad-you/figure-player/internals'
+import type { Anime25DDriver } from '@charamove/player'
+import type { PerformanceBaseline } from '@charamove/player/contract'
+import { DEFAULT_FRONT_HAIR_SWAY, DEFAULT_REAR_HAIR_SWAY } from '@charamove/player/internals'
 
 export type { ScheduledBodyCue } from '../motion/performanceCueTiming'
 export {

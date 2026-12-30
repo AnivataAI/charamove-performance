@@ -1,4 +1,4 @@
-import type { PerformanceBaseline, PerformanceDirective } from '@myriad-you/figure-player/contract'
+import type { PerformanceBaseline, PerformanceDirective } from '@charamove/player/contract'
 
 export interface RigBearing extends PerformanceBaseline {
   revision: number

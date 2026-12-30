@@ -1,4 +1,4 @@
-import type { MeropeActivity, PerformanceDirective } from '@myriad-you/figure-player/contract'
+import type { MeropeActivity, PerformanceDirective } from '@charamove/player/contract'
 import type { SpeechArticulation } from '../speech/articulation'
 import type { SpeechProsodyPlan } from '../speech/prosody'
 import type { RigBearing } from './bearing'

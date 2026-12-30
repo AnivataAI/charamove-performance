@@ -1,4 +1,4 @@
-import type { PerformanceDirective } from '@myriad-you/figure-player/contract'
+import type { PerformanceDirective } from '@charamove/player/contract'
 import assert from 'node:assert/strict'
 import test from 'node:test'
 import { RigMotionCoordinator } from './coordinator'

@@ -1,4 +1,4 @@
-import type { ScoreBeat } from '@myriad-you/figure-player/contract'
+import type { ScoreBeat } from '@charamove/player/contract'
 import type { SpokenUtterance } from './scoreTimeline'
 import assert from 'node:assert/strict'
 import test from 'node:test'

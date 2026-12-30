@@ -1,7 +1,7 @@
-import type { BodyControl, FaceLife, ScoreMove } from '@myriad-you/figure-player/contract'
+import type { BodyControl, FaceLife, ScoreMove } from '@charamove/player/contract'
 import type { ResolvedScore } from '../motion/scoreTimeline'
-import { BODY_CONTROLS, SCORE_MOVES } from '@myriad-you/figure-player/contract'
-import { HEAD_TILT_RADIANS, headRollForRadians } from '@myriad-you/figure-player/internals'
+import { BODY_CONTROLS, SCORE_MOVES } from '@charamove/player/contract'
+import { HEAD_TILT_RADIANS, headRollForRadians } from '@charamove/player/internals'
 import { scoreMoveOffsets, scoreMoveSeconds } from './scoreMoves'
 
 /**

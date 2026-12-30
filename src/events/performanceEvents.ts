@@ -1,13 +1,13 @@
-import type { MeropePerformanceEventDetail, MeropeStateEventDetail } from '@myriad-you/figure-player/contract'
+import type { MeropePerformanceEventDetail, MeropeStateEventDetail } from '@charamove/player/contract'
 import type { FigureChannel } from '../channel'
-import { meropePerformanceEventDetail, meropeStateEventDetail, moodBand } from '@myriad-you/figure-player/contract'
+import { meropePerformanceEventDetail, meropeStateEventDetail, moodBand } from '@charamove/player/contract'
 
 export const MEROPE_PERFORMANCE_EVENT = 'merope-performance'
 export const MEROPE_STATE_EVENT = 'merope-state'
 /** They typed to her: a listener's attention, nothing more is sent. */
 export const MEROPE_LISTENING_EVENT = 'merope-listening'
 
-export type { MeropeStateEventDetail } from '@myriad-you/figure-player/contract'
+export type { MeropeStateEventDetail } from '@charamove/player/contract'
 
 /** A slow GET must not undo a newer live event */
 export function resolveLoadedMeropeAffect(channel: FigureChannel, snapshot: {

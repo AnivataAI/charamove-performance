@@ -1,4 +1,4 @@
-import type { MeropeActivity, PerformanceCue, RigMotionStyle } from '@myriad-you/figure-player/contract'
+import type { MeropeActivity, PerformanceCue, RigMotionStyle } from '@charamove/player/contract'
 import type { FigureChannel } from '../channel'
 import type { ListeningSource, RuntimeDirection, TouchSource } from '../figureDirection'
 import type { BehaviorRealizerReport, BehaviorSnapshot } from './behavior'
