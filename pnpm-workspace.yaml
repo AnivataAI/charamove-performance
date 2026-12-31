@@ -2,7 +2,7 @@
 # member of frontend/'s workspace and frontend/pnpm-workspace.yaml applies.
 minimumReleaseAgeExcludePrune: true
 minimumReleaseAgeExclude:
-  - '@charamove/player@0.5.4'
+  - '@charamove/player@0.5.5'
 
 trustPolicy: no-downgrade
 shellEmulator: true
