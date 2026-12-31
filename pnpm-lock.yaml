@@ -9,8 +9,8 @@ importers:
   .:
     dependencies:
       '@charamove/player':
-        specifier: 0.5.4
-        version: 0.5.4
+        specifier: 0.5.5
+        version: 0.5.5
       ag-psd:
         specifier: ^31.0.3
         version: 31.0.3
@@ -147,8 +147,8 @@ packages:
   '@cacheable/utils@2.5.0':
     resolution: {integrity: sha512-buipgOVDkkPXNR5+xBpDw7Zk2n1EvU7qBJCNUcL7rhQ//kfpOXPAvQ511Os0vpLYJ1pZnvudNytkQt2hst3wqA==}
 
-  '@charamove/player@0.5.4':
-    resolution: {integrity: sha512-QydxnyZuJKvzyG18rebTLqptrPyo2EIueFk82qydK4wWTUsTgxDMc34UQ+fMo3bPNtzOKoAOzS+qqNPZxIvJMQ==}
+  '@charamove/player@0.5.5':
+    resolution: {integrity: sha512-l2TuoV2NbcDvrSE8071hXQbXa2WNzp6NYm4Z7FtqIahjclLDj33kC7ACS9+iZdB1RxdMfijj/LK/N+iRtCsyZA==}
 
   '@clack/core@1.5.1':
     resolution: {integrity: sha512-iHTrHA8MtVuLl2TfZySmcKv1qO2PoyC9Z7pfSDozEuV5vtY3/wcOPKJXlqJ5Oq2Cx5DDGQGAMVx6HZfRRoVEbQ==}
@@ -2125,7 +2125,7 @@ snapshots:
       hashery: 1.5.1
       keyv: 5.6.0
 
-  '@charamove/player@0.5.4': {}
+  '@charamove/player@0.5.5': {}
 
   '@clack/core@1.5.1':
     dependencies:
